@@ -1,5 +1,3 @@
-# Funcionalidades interesantes
-
 ## 1. Buscar por nombre o categoría
 
 Esta función permite al usuario buscar un instrumento por nombre o por categoría, además de mostrar todos los instrumentos disponibles en una tarjeta con nombre, categoría, precio y un botón para ver más detalles, incluidos los comentarios
