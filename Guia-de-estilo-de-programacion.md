@@ -1,5 +1,3 @@
-# Guía de estilo de programación
-
 Este proyecto utiliza **Laravel Pint** como herramienta de formateo automático de código.
 
 ## Cómo se usa
