@@ -21,6 +21,5 @@ La aplicación cuenta con dos secciones principales:
 
 - [[Entregable](https://github.com/crg28/project_si/wiki/Entregable)]
 - [[Guía de estilo de programación](https://github.com/crg28/project_si/wiki/Guia-de-estilo-de-programacion)]
-- [[Reglas de programación](https://github.com/crg28/project_si/wiki/Reglas-de-programacion)]
 - [[Funcionalidades interesantes](https://github.com/crg28/project_si/wiki/Funcionalidades-interesantes)]
 - [[Pantallazos](https://github.com/crg28/project_si/wiki/Pantallazos)]
