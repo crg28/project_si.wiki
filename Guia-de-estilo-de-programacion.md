@@ -10,8 +10,8 @@ Para mantener la consistencia en todo el código fuente, es obligatorio respetar
     *   ✅ Correcto: `UserController`, `InstrumentController`, `Payment`
 *   **Variables y Métodos:** Se escriben en `camelCase` (la primera palabra en minúscula).
     *   ✅ Correcto: `$viewData`, `$topSelling`, `mostReviewed()`
-*   **Bases de Datos y Archivos de Idioma (Lang):** Los nombres de tablas, columnas de la base de datos y las llaves de los mensajes de traducción deben ir en `snake_case` (minúsculas separadas por guion bajo).
-    *   ✅ Correcto: `user_id`, `order_id`, `messages.instrument_created`
+*   **Archivos de Idioma (Lang):** Los nombres de tablas, columnas de la base de datos y las llaves de los mensajes de traducción deben ir en `snake_case` (minúsculas separadas por guion bajo).
+    *   ✅ Correcto: `messages.instrument_created`
 
 ## 2. Estructura, Llaves y Espaciado (Braces & Spacing)
 
