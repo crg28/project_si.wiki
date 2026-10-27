@@ -11,10 +11,10 @@ En este proyecto, los modelos de Eloquent siguen un estándar de **Encapsulamien
 * **Acceso interno por `$this->attributes`:** Los getters y setters de atributos deben interactuar directamente con la matriz `$this->attributes[...]`.
 
 ```php
-// ✅ Correcto: Uso de getter explícito
+// Correcto: Uso de getter explícito
 $userId = $order->getUserId();
 
-// ❌ Incorrecto: Acceso directo por propiedad mágica
+// Incorrecto: Acceso directo por propiedad mágica
 $userId = $order->user_id;
 ```
 
@@ -69,11 +69,11 @@ Todas las vistas de la aplicación deben heredar del layout principal estandariz
 En las vistas Blade **no se debe acceder a las propiedades directas ni a atributos mágicos** de los objetos/modelos (ej. `$instrument->name` o `$instrument->price`). Se deben invocar siempre los **métodos getter explícitos** definidos en el modelo correspondiente.
 
 ```html
-<!-- ✅ Correcto: Invocación de getters explícitos del modelo -->
+<!-- Correcto: Invocación de getters explícitos del modelo -->
 <h5 class="card-title">{{ $instrument->getName() }}</h5>
 <p class="card-text">${{ number_format($instrument->getPrice(), 2) }}</p>
 
-<!-- ❌ Incorrecto: Acceso directo a propiedades del objeto -->
+<!-- Incorrecto: Acceso directo a propiedades del objeto -->
 <h5 class="card-title">{{ $instrument->name }}</h5>
 <p class="card-text">${{ $instrument->price }}</p>
 ```
@@ -83,7 +83,7 @@ En las vistas Blade **no se debe acceder a las propiedades directas ni a atribut
 Para iterar sobre colecciones enviadas desde los controladores, se debe utilizar la directiva **`@forelse`** en lugar de `@foreach`. Es obligatorio incluir la directiva **`@empty`** para renderizar un mensaje adecuado (usando el helper de localización) en caso de que la colección no contenga elementos.
 
 ```html
-<!-- ✅ Correcto: Control del caso sin registros -->
+<!-- Correcto: Control del caso sin registros -->
 @forelse ($instruments as $instrument)
     <div class="col-md-4 mb-4">
         <!-- Renderizado del elemento -->
@@ -99,13 +99,13 @@ Para iterar sobre colecciones enviadas desde los controladores, se debe utilizar
 * **Archivos y Assets:** El acceso a imágenes almacenadas o recursos estáticos se debe realizar obligatoriamente envolviendo la ruta con el helper `asset()`.
 
 ```html
-<!-- ✅ Correcto: Uso de asset() y route() con getters -->
+<!-- Correcto: Uso de asset() y route() con getters -->
 <img src="{{ asset('storage/' . $instrument->getImagePath()) }}" alt="{{ $instrument->getName() }}">
 <a href="{{ route('instrument.show', $instrument->getId()) }}">
     {{ __('messages.view_details') }}
 </a>
 
-<!-- ❌ Incorrecto: Rutas estáticas o concatenación manual sin helpers -->
+<!-- Incorrecto: Rutas estáticas o concatenación manual sin helpers -->
 <img src="/storage/{{ $instrument->imagePath }}">
 <a href="/instruments/{{ $instrument->id }}">Ver</a>
 ```
@@ -118,10 +118,10 @@ Para iterar sobre colecciones enviadas desde los controladores, se debe utilizar
 Todos los métodos de los controladores deben declarar el tipo de dato de sus parámetros de entrada (`Request $request`, `int $id`, etc.) y su **tipo de retorno explícito** (`View`, `RedirectResponse`, `JsonResponse`).
 
 ```php
-// ✅ Correcto: Tipado de parámetro e indicación explícita del tipo de retorno
+// Correcto: Tipado de parámetro e indicación explícita del tipo de retorno
 public function show(int $id): View
 
-// ❌ Incorrecto: Métodos sin especificar tipo de retorno o parámetros sin tipo
+// Incorrecto: Métodos sin especificar tipo de retorno o parámetros sin tipo
 public function show($id)
 ```
 
@@ -132,7 +132,7 @@ public function show($id)
 * **Línea en blanco previa al `return`:** Debe dejarse siempre una línea en blanco inmediatamente antes de retornar la vista.
 
 ```php
-// ✅ Correcto: Uso del contenedor $viewData, getter de relación y línea en blanco previa al return
+// Correcto: Uso del contenedor $viewData, getter de relación y línea en blanco previa al return
 public function show(int $id): View
 {
     $instrument = Instrument::findOrFail($id);
@@ -144,7 +144,7 @@ public function show(int $id): View
     return view('instrument.show', $viewData);
 }
 
-// ❌ Incorrecto: Pasar variables directamente con compact(), invocación directa sin getter y sin espacio previo al return
+// Incorrecto: Pasar variables directamente con compact(), invocación directa sin getter y sin espacio previo al return
 public function show(int $id): View
 {
     $instrument = Instrument::findOrFail($id);
@@ -159,10 +159,10 @@ public function show(int $id): View
 Se deben utilizar nombres de variables en formato `camelCase` que indiquen claramente su contenido o propósito dentro del dominio de la aplicación.
 
 ```php
-// ✅ Correcto: Nombre descriptivo y autoexplicativo
+// Correcto: Nombre descriptivo y autoexplicativo
 $topSellingInstruments = Instrument::withSum('instrumentItems', 'quantity')->get();
 
-// ❌ Incorrecto: Variables ambiguas o mal nombradas
+// Incorrecto: Variables ambiguas o mal nombradas
 $topSellings = Instrument::all();
 ```
 ---
@@ -191,12 +191,9 @@ Todas las funciones y métodos deben especificar explícitamente el tipo de dato
 public function detail(): View 
 {
     // ... lógica
-    
-    // ✅ Correcto: Siempre hay un espacio (línea en blanco) antes del return
-    return view('user.detail', $viewData);
 }
 
-// ❌ Incorrecto: Falta el tipo de retorno
+// Incorrecto: Falta el tipo de retorno
 public function detail() 
 {
     // ...
@@ -210,11 +207,11 @@ Está **estrictamente prohibido incluir textos planos o quemados** directamente 
 Todos los títulos, etiquetas de botones, mensajes de confirmación o textos estáticos deben definirse en los archivos de localización dentro del directorio `lang/` (o `resources/lang/`) y consumirse mediante el helper de traducción `__('archivo.clave_snake_case')`.
 
 ```html
-<!-- ✅ Correcto: Uso del helper de localización con claves en snake_case -->
+<!-- Correcto: Uso del helper de localización con claves en snake_case -->
 <h1>{{ __('messages.most_reviewed') }}</h1>
 <a href="#">{{ __('messages.view_details') }}</a>
 
-<!-- ❌ Incorrecto: Texto quemado directamente en el HTML -->
+<!-- Incorrecto: Texto quemado directamente en el HTML -->
 <h1>Instrumentos Más Reseñados</h1>
 <a href="#">Ver Detalles</a>
 ```
