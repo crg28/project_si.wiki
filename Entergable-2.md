@@ -46,3 +46,12 @@ Se implementó un patrón de diseño sólido basado en el principio de Inversió
   * `App\Utils\PdfOrderReport.php`: Implementa la lógica para compilar y exportar el reporte formal de las órdenes en formato PDF.
   * `App\Utils\ExcelOrderReport.php`: Implementa la lógica para estructurar y exportar los datos de las órdenes en formato XML/Excel.
 * **Beneficio arquitectónico:** Permite inyectar dinámicamente la clase deseada en los controladores mediante el contenedor de servicios de Laravel, facilitando el mantenimiento, la extensibilidad y las pruebas unitarias.
+
+## Diagrama de clases
+
+<img width="100%" alt="Diagrama de clases" src="https://github.com/user-attachments/assets/b89a3801-0bc5-439e-ad7f-23e6732eee70" />
+
+## Diagrama de arquitectura
+
+<img width="100%" alt="Diagrama MVC (1)" src="https://github.com/user-attachments/assets/a09427c9-60d8-4fee-9a63-6ecd6fb085bb" />
+
