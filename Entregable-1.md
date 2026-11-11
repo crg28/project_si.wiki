@@ -30,8 +30,8 @@ Mediante esta pagina web se pueden comprar y revisar diferentes instrumentos mus
 
 ## 3. Diagrama de clases
 
-<img width="1634" height="1802" alt="Diagrama de clases" src="https://github.com/user-attachments/assets/b810febd-1b35-424b-8df8-df58099ab2cf" />
+<img width="100%" alt="Diagrama de clases" src="https://github.com/user-attachments/assets/b810febd-1b35-424b-8df8-df58099ab2cf" />
 
 ## 4. Diagrama de arquitectura
 
-<img width="2850" height="2063" alt="Diagrama MVC" src="https://github.com/user-attachments/assets/6073abb7-3f5e-4f5d-8fb9-64e74b28e95e" />
+<img width="100%" alt="Diagrama MVC" src="https://github.com/user-attachments/assets/6073abb7-3f5e-4f5d-8fb9-64e74b28e95e" />
