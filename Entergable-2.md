@@ -2,6 +2,13 @@
 
 Este documento detalla las características avanzadas y arquitectónicas implementadas en el sistema **440hz** para cumplir con los requerimientos del segundo entregable.
 
+## Internacionalización y Soporte Multidioma (LANG)
+
+Para dar cumplimiento estricto a la directriz de que el sistema se implementara en **dos idiomas**, se estructuró un esquema de localización profesional aprovechando las carpetas de recursos del framework:
+
+* **Estructura de Idiomas:** Se habilitaron y configuraron los directorios de traducciones (`lang/es` para el idioma español y `lang/en` para el idioma inglés), centralizando todos los diccionarios de texto de la plataforma.
+* **Uso exclusivo de LANG:** Toda la interfaz de usuario y los mensajes del sistema implementan las funciones nativas de traducción de Laravel (ej. `__('messages.*')`), permitiendo una experiencia completamente bilingüe y facilitando la conmutación dinámica del idioma activo según las preferencias de la sesión.
+
 ## Servicios Web y Alianzas entre Equipos
 
 ### 1. Endpoints JSON Propios
@@ -39,12 +46,3 @@ Se implementó un patrón de diseño sólido basado en el principio de Inversió
   * `App\Utils\PdfOrderReport.php`: Implementa la lógica para compilar y exportar el reporte formal de las órdenes en formato PDF.
   * `App\Utils\ExcelOrderReport.php`: Implementa la lógica para estructurar y exportar los datos de las órdenes en formato XML/Excel.
 * **Beneficio arquitectónico:** Permite inyectar dinámicamente la clase deseada en los controladores mediante el contenedor de servicios de Laravel, facilitando el mantenimiento, la extensibilidad y las pruebas unitarias.
-
-## Diagrama de clases
-
-<img width="100%" alt="Diagrama de clases" src="https://github.com/user-attachments/assets/abfb0654-b0d5-4581-897b-ffd18e647f23" />
-
-
-## Diagrama de arquitectura
-
-<img width="100%" alt="Diagrama MVC (1)" src="https://github.com/user-attachments/assets/9c8b9326-1280-499f-af59-6c8cf13fec90" />
