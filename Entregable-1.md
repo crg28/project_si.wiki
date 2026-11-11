@@ -34,4 +34,4 @@ Mediante esta pagina web se pueden comprar y revisar diferentes instrumentos mus
 
 ## 4. Diagrama de arquitectura
 
-<img width="100%" alt="Diagrama MVC (1)" src="https://github.com/user-attachments/assets/ad59d0b2-3a81-4b18-837a-c26bce3bb95c" />
+<img width="2850" height="2063" alt="Diagrama MVC" src="https://github.com/user-attachments/assets/6073abb7-3f5e-4f5d-8fb9-64e74b28e95e" />
